@@ -104,7 +104,7 @@
         }
 
         .nav-cta {
-             display: none; /* Hidden on mobile */
+             display: none; /* Hidden on mobile by default */
         }
 
         .menu-toggle {
@@ -181,8 +181,8 @@
 
         .hero-video-placeholder {
             width: 90%; /* Wider on mobile */
-            max-width: 500px; /* Slightly larger max-width */
-            height: 250px; /* Adjusted height */
+            max-width: 500px;
+            height: 250px;
             margin: 0 auto 2rem auto;
             border-radius: var(--radius-lg);
             background-color: rgba(255, 255, 255, 0.1);
@@ -303,7 +303,7 @@
             box-shadow: var(--shadow);
             overflow: hidden;
             display: flex;
-            flex-direction: column; /* Changed to column for content */
+            flex-direction: column;
             min-height: 420px;
         }
         
@@ -367,7 +367,7 @@
             z-index: 1;
             background: linear-gradient(180deg, rgba(12,18,34,0) 0%, rgba(12,18,34,0.7) 100%);
             padding: 1rem;
-            margin: -1.5rem; /* Counteract parent padding */
+            margin: -1.5rem;
             padding-top: 3rem;
             margin-top: 0;
         }
@@ -395,28 +395,42 @@
         .testimonial-card {
             flex: 0 0 90%;
             scroll-snap-align: center;
-            position: relative;
+            background-color: #495057;
             border-radius: var(--radius-lg);
-            overflow: hidden;
-            min-height: 450px;
+            min-height: 280px;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: center;
-            text-align: center;
-            background-color: #495057; /* Darker grey placeholder */
-            color: white;
-            font-weight: bold;
-            font-size: 1.2rem;
-            padding: 1rem;
+        }
+        
+        .testimonial-quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin: 0 0 1.5rem 0;
+            color: #f0f6fc;
+            line-height: 1.5;
+        }
+        
+        .testimonial-author strong {
+            display: block;
+            font-weight: 700;
+        }
+        
+        .testimonial-author span {
+            font-size: 0.9rem;
+            color: #adb5bd;
         }
 
-        .testimonial-card::before {
-            content: attr(data-testimonial-alt); /* Use data attribute for text */
+        .section-cta-wrapper {
+            text-align: center;
+            margin-top: 2.5rem;
         }
 
         .cta-in-carousel {
             background: linear-gradient(45deg, var(--yellow-1), var(--blue-1));
+            align-items: center;
+            text-align: center;
         }
 
         .cta-in-carousel h3 {
@@ -518,7 +532,11 @@
         }
         
         @media (min-width: 768px) {
-            .nav-cta { display: inline-block; }
+            .nav-cta { 
+                display: inline-block; 
+                padding: 0.6rem 1.2rem; /* Slightly smaller padding to fit better */
+                font-size: 0.9rem;
+            }
             .hero-buttons { flex-direction: row; justify-content: center; }
             .problem-grid { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
             .value-card, .program-card, .testimonial-card { flex-basis: 45%; }
@@ -592,7 +610,7 @@
             <h2 class="section-title">How Tribe Fortis Solves It and Makes You Consistent</h2>
             <div class="snap-carousel">
                 <div class="value-card">
-                    <div class="value-card-placeholder">Fun by Design</div>
+                    <div class="value-card-placeholder">Image: Fun by Design</div>
                     <div class="value-card-content">
                         <h3>Fun by Design</h3>
                         <p>Non-repeating fitness games that make sessions addictive—in a good way.</p>
@@ -600,7 +618,7 @@
                     </div>
                 </div>
                 <div class="value-card">
-                    <div class="value-card-placeholder">Consistency System</div>
+                    <div class="value-card-placeholder">Image: Consistency System</div>
                     <div class="value-card-content">
                         <h3>Consistency System</h3>
                         <p>Coach follow-ups, habit tracking, and bite-size wins so you keep showing up.</p>
@@ -608,7 +626,7 @@
                     </div>
                 </div>
                 <div class="value-card">
-                    <div class="value-card-placeholder">Personal Coaching</div>
+                    <div class="value-card-placeholder">Image: Personal Coaching</div>
                     <div class="value-card-content">
                         <h3>Personal Coaching</h3>
                         <p>Custom plans + flexible batches for your goals, schedule, and pace.</p>
@@ -622,28 +640,28 @@
             <h2 class="section-title">Our Workout Programs</h2>
             <div class="snap-carousel">
                 <div class="program-card">
-                    <div class="program-card-placeholder-text">Level Up</div>
+                    <div class="program-card-placeholder-text">Image: Level Up</div>
                     <div class="program-card-content">
                         <h3>Level Up Workouts</h3>
                         <p>Engaging, team-based challenges keep you motivated and excited.</p>
                     </div>
                 </div>
                 <div class="program-card">
-                    <div class="program-card-placeholder-text">Strength</div>
+                    <div class="program-card-placeholder-text">Image: Strength</div>
                     <div class="program-card-content">
                         <h3>Strength & Conditioning</h3>
                         <p>Build strength safely with expert-led routines focused on form and progression.</p>
                     </div>
                 </div>
                 <div class="program-card">
-                    <div class="program-card-placeholder-text">Mobility</div>
+                    <div class="program-card-placeholder-text">Image: Mobility</div>
                     <div class="program-card-content">
                         <h3>Mobility & Flexibility</h3>
                         <p>Enhance performance and prevent injuries with dynamic stretches and mobility drills.</p>
                     </div>
                 </div>
                 <div class="program-card">
-                    <div class="program-card-placeholder-text">Endurance</div>
+                    <div class="program-card-placeholder-text">Image: Endurance</div>
                     <div class="program-card-content">
                         <h3>Endurance Training</h3>
                         <p>Boost stamina with high-energy workouts that push your limits.</p>
@@ -655,13 +673,34 @@
         <section class="section testimonials animated-element">
             <h2 class="section-title">Real People. Real Consistency.</h2>
             <div class="snap-carousel">
-                <div class="testimonial-card" data-testimonial-alt="Priya S."></div>
-                <div class="testimonial-card" data-testimonial-alt="Arjun K."></div>
-                <div class="testimonial-card" data-testimonial-alt="Sunita R."></div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"I actually look forward to workouts now. It's the most consistent I've ever been, and the community here is just amazing."</p>
+                    <div class="testimonial-author">
+                        <strong>Priya S.</strong>
+                        <span>29, Software Engineer</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"The coaches make it fun and challenging, and the tribe energy is real. Finally seeing results!"</p>
+                    <div class="testimonial-author">
+                        <strong>Arjun K.</strong>
+                        <span>34, Marketing Manager</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">"My kids love the games! It's the best and easiest way to keep them active and healthy."</p>
+                    <div class="testimonial-author">
+                        <strong>Sunita R.</strong>
+                        <span>41, Parent</span>
+                    </div>
+                </div>
                 <div class="testimonial-card cta-in-carousel">
                      <h3>Join the Tribe Today!</h3>
                     <a href="#" class="btn btn-primary">Book Free Trial</a>
                 </div>
+            </div>
+            <div class="section-cta-wrapper">
+                <a href="#" class="btn btn-primary">Book Free Trial</a>
             </div>
         </section>
 
