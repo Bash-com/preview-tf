@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tribe Fortis – Fitness Made Exciting</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           1. SETUP & VARIABLES
+           ======================================== */
+        :root {
+            --blue-1: #0b5bd3;
+            --blue-2: #1a8fff;
+            --yellow-1: #ffce00;
+            --yellow-2: #ff9d00;
+            --ink: #0e1020;
+            --muted: #5d6370;
+            --card: #ffffff;
+            --surface: #0c1222;
+            --text-light: #f0f6fc;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ========================================
+           2. BASE STYLES & TYPOGRAPHY
+           ======================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8faff; /* Subtle off-white */
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ========================================
+           3. HEADER & NAVIGATION
+           ======================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1rem 1.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--ink);
+        }
+
+        .brand-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: conic-gradient(from 210deg, var(--blue-2), var(--yellow-2), var(--blue-1));
+        }
+
+        .brand-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-cta {
+             display: none; /* Hidden on mobile */
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* ========================================
+           4. BUTTONS
+           ======================================== */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.75rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--yellow-1), var(--yellow-2));
+            color: var(--ink);
+            box-shadow: 0 4px 15px rgba(255, 206, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 206, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary-dark {
+            background-color: transparent;
+            border: 2px solid var(--muted);
+            color: var(--muted);
+        }
+
+        .btn-secondary-dark:hover {
+            background-color: var(--ink);
+            border-color: var(--ink);
+            color: white;
+        }
+
+
+        /* ========================================
+           5. HERO SECTION
+           ======================================== */
+        .hero {
+            position: relative;
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 1.5rem;
+            overflow: hidden;
+            background-color: var(--blue-1);
+            background-image:
+                radial-gradient(120% 40% at 5% 5%, rgba(255, 193, 7, .55) 0%, rgba(255, 193, 7, 0) 60%),
+                radial-gradient(90% 60% at 105% 5%, rgba(26, 143, 255, .45) 0%, rgba(26, 143, 255, 0) 70%),
+                linear-gradient(165deg, #0b5bd3 10%, #2d72ff 40%, #3885ff 60%, #49b3ff 90%);
+        }
+
+        .hero-video-placeholder {
+            width: 90%; /* Wider on mobile */
+            max-width: 500px; /* Slightly larger max-width */
+            height: 250px; /* Adjusted height */
+            margin: 0 auto 2rem auto;
+            border-radius: var(--radius-lg);
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-video-placeholder::before {
+            content: 'Video / Image Placeholder';
+        }
+
+        .hero-subtext {
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .hero-headline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 4rem);
+            font-weight: 900;
+            margin: 0.5rem 0;
+            line-height: 1.1;
+        }
+
+        .rotating-word {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--yellow-1), var(--yellow-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.5s ease;
+        }
+
+        .hero-bodytext {
+            max-width: 50ch;
+            margin: 1.5rem auto 2.5rem auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* ========================================
+           6. PROBLEM, VALUE, & PROGRAMS SECTIONS
+           ======================================== */
+        .section {
+            padding: 4rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            margin-bottom: 2.5rem;
+            max-width: 20ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section (Dark Mode) */
+        .problem-section {
+            background-color: #161B22; /* A dark, not-quite-black color */
+            color: var(--text-light);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid #30363d;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .problem-card .icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        /* Value & Programs Carousel */
+        .snap-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .snap-carousel::-webkit-scrollbar { height: 8px; }
+        .snap-carousel::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+
+        .value-card {
+            flex: 0 0 90%;
+            scroll-snap-align: center;
+            background-color: var(--card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column; /* Changed to column for content */
+            min-height: 420px;
+        }
+        
+        .value-card-placeholder {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .value-card-content {
+            padding: 1.5rem;
+        }
+
+        .value-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .value-card p {
+            margin-bottom: 2rem;
+            color: var(--muted);
+        }
+
+        /* New Programs Section */
+        .programs-section {
+            background: linear-gradient(180deg, #f0f4ff, #e6ecfA);
+        }
+
+        .program-card {
+            flex: 0 0 90%;
+            scroll-snap-align: center;
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; /* Align content to bottom */
+            padding: 1.5rem;
+            background-color: #6c757d; /* Grey placeholder */
+        }
+        
+        .program-card-placeholder-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255,255,255,0.5);
+            font-weight: bold;
+            font-size: 1.5rem;
+            z-index: 0;
+        }
+
+        .program-card-content {
+            color: white;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(12,18,34,0) 0%, rgba(12,18,34,0.7) 100%);
+            padding: 1rem;
+            margin: -1.5rem; /* Counteract parent padding */
+            padding-top: 3rem;
+            margin-top: 0;
+        }
+
+        .program-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .program-card p {
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        /* ========================================
+           7. TESTIMONIAL SECTION
+           ======================================== */
+        .testimonials {
+            background-color: var(--surface);
+            color: var(--text-light);
+        }
+
+        .testimonial-card {
+            flex: 0 0 90%;
+            scroll-snap-align: center;
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #495057; /* Darker grey placeholder */
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 1rem;
+        }
+
+        .testimonial-card::before {
+            content: attr(data-testimonial-alt); /* Use data attribute for text */
+        }
+
+        .cta-in-carousel {
+            background: linear-gradient(45deg, var(--yellow-1), var(--blue-1));
+        }
+
+        .cta-in-carousel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* ========================================
+           8. PLAN SECTION
+           ======================================== */
+        .plan-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .plan-step {
+            background-color: var(--card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .plan-step-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--yellow-1);
+        }
+        
+        .plan-step-content h3 {
+            margin: 0 0 0.25rem 0;
+        }
+        
+        .plan-step-content p {
+            margin: 0;
+            color: var(--muted);
+        }
+        
+        .plan-subtext {
+            text-align: center;
+            margin: 2.5rem 0;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        
+        .plan-ctas {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .plan-ctas .btn {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        /* ========================================
+           9. FOOTER
+           ======================================== */
+        .site-footer {
+            background-color: var(--surface);
+            color: var(--text-light);
+            padding: 4rem 1.5rem 2rem 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-contact p {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .footer-copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            border-top: 1px solid var(--muted);
+        }
+        
+        /* ========================================
+           10. ANIMATIONS & RESPONSIVE
+           ======================================== */
+        .animated-element {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .animated-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (min-width: 768px) {
+            .nav-cta { display: inline-block; }
+            .hero-buttons { flex-direction: row; justify-content: center; }
+            .problem-grid { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
+            .value-card, .program-card, .testimonial-card { flex-basis: 45%; }
+            .plan-stack { max-width: 700px; }
+        }
+        
+        @media (min-width: 1024px) {
+            .value-card { flex-basis: 31%; }
+            .program-card { flex-basis: 48%; }
+            .testimonial-card { flex-basis: 31%; }
+        }
+
+        @media (min-width: 1200px) {
+            .program-card { flex-basis: 23%; }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-content">
+            <a href="#" class="brand">
+                <div class="brand-logo"></div>
+                <span class="brand-name">Tribe Fortis</span>
+            </a>
+            <div class="header-actions">
+                <a href="#" class="btn btn-primary nav-cta">Book Free Trial</a>
+                <button class="menu-toggle" aria-label="Open Menu">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-video-placeholder animated-element"></div>
+            <div class="hero-content animated-element" style="transition-delay: 100ms;">
+                <p class="hero-subtext">GAME BASED FITNESS</p>
+                <h1 class="hero-headline">FITNESS MADE <span id="rotating-word" class="rotating-word">EXCITING</span></h1>
+                <p class="hero-bodytext">Bring back the joy of childhood play with our unique, game‑based fitness experience - where every session feels like pure fun and delivers real results.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Book Free Trial</a>
+                    <a href="#" class="btn btn-secondary">Get a Callback</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section problem-section animated-element">
+            <h2 class="section-title">Struggling to Stay Consistent with Fitness?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="icon">⚡</div>
+                    <div>Boring Routines</div>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">⏳</div>
+                    <div>Inconsistency</div>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">🙅</div>
+                    <div>No Personal Attention</div>
+                </div>
+                <div class="problem-card">
+                    <div class="icon">⏰</div>
+                    <div>Rigid Timings</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section animated-element">
+            <h2 class="section-title">How Tribe Fortis Solves It and Makes You Consistent</h2>
+            <div class="snap-carousel">
+                <div class="value-card">
+                    <div class="value-card-placeholder">Fun by Design</div>
+                    <div class="value-card-content">
+                        <h3>Fun by Design</h3>
+                        <p>Non-repeating fitness games that make sessions addictive—in a good way.</p>
+                        <a href="#" class="btn btn-primary">Attend Free Session</a>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-placeholder">Consistency System</div>
+                    <div class="value-card-content">
+                        <h3>Consistency System</h3>
+                        <p>Coach follow-ups, habit tracking, and bite-size wins so you keep showing up.</p>
+                        <a href="#" class="btn btn-primary">Book Free Trial</a>
+                    </div>
+                </div>
+                <div class="value-card">
+                    <div class="value-card-placeholder">Personal Coaching</div>
+                    <div class="value-card-content">
+                        <h3>Personal Coaching</h3>
+                        <p>Custom plans + flexible batches for your goals, schedule, and pace.</p>
+                        <a href="#" class="btn btn-primary">Attend Free Session</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section programs-section animated-element">
+            <h2 class="section-title">Our Workout Programs</h2>
+            <div class="snap-carousel">
+                <div class="program-card">
+                    <div class="program-card-placeholder-text">Level Up</div>
+                    <div class="program-card-content">
+                        <h3>Level Up Workouts</h3>
+                        <p>Engaging, team-based challenges keep you motivated and excited.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-card-placeholder-text">Strength</div>
+                    <div class="program-card-content">
+                        <h3>Strength & Conditioning</h3>
+                        <p>Build strength safely with expert-led routines focused on form and progression.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-card-placeholder-text">Mobility</div>
+                    <div class="program-card-content">
+                        <h3>Mobility & Flexibility</h3>
+                        <p>Enhance performance and prevent injuries with dynamic stretches and mobility drills.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-card-placeholder-text">Endurance</div>
+                    <div class="program-card-content">
+                        <h3>Endurance Training</h3>
+                        <p>Boost stamina with high-energy workouts that push your limits.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section testimonials animated-element">
+            <h2 class="section-title">Real People. Real Consistency.</h2>
+            <div class="snap-carousel">
+                <div class="testimonial-card" data-testimonial-alt="Priya S."></div>
+                <div class="testimonial-card" data-testimonial-alt="Arjun K."></div>
+                <div class="testimonial-card" data-testimonial-alt="Sunita R."></div>
+                <div class="testimonial-card cta-in-carousel">
+                     <h3>Join the Tribe Today!</h3>
+                    <a href="#" class="btn btn-primary">Book Free Trial</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section animated-element">
+            <h2 class="section-title">Your 3-Step Path to Consistent Fitness</h2>
+            <div class="plan-stack">
+                <div class="plan-step">
+                    <div class="plan-step-number">1</div>
+                    <div class="plan-step-content">
+                        <h3>Get a Callback</h3>
+                        <p>Share your goals; we map a starting point.</p>
+                    </div>
+                </div>
+                <div class="plan-step">
+                    <div class="plan-step-number">2</div>
+                    <div class="plan-step-content">
+                        <h3>Book Free Trial</h3>
+                        <p>Join one session—experience the fun for real.</p>
+                    </div>
+                </div>
+                <div class="plan-step">
+                    <div class="plan-step-number">3</div>
+                    <div class="plan-step-content">
+                        <h3>Join the Tribe</h3>
+                        <p>Train with your coach, track wins, stay consistent.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="plan-subtext">First session’s on us. Decide only after you feel it.</p>
+            <div class="plan-ctas">
+                <a href="#" class="btn btn-primary">Book Free Trial</a>
+                <a href="#" class="btn btn-secondary-dark">Have a question? WhatsApp/Call Us</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-contact">
+                <p><strong>Phone:</strong> +91 91505 16579</p>
+                <p><strong>Branches:</strong> Sholinganallur & Camp Road</p>
+                <p><strong>Email:</strong> tribefortis6@gmail.com</p>
+            </div>
+            <p class="footer-copyright">Copyright © 2025 Tribe Fortis. All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Logic for Hero Headline Word Rotation ---
+            const rotatingWordEl = document.getElementById('rotating-word');
+            const words = ['EXCITING', 'FUN', 'FOR YOU'];
+            let currentIndex = 0;
+
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % words.length;
+                rotatingWordEl.style.opacity = 0;
+                rotatingWordEl.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    rotatingWordEl.textContent = words[currentIndex];
+                    rotatingWordEl.style.opacity = 1;
+                    rotatingWordEl.style.transform = 'translateY(0)';
+                }, 500); // This should match the CSS transition duration
+            }, 3000); // Change word every 3 seconds
+
+            // --- Logic for Scroll Animations ---
+            const animatedElements = document.querySelectorAll('.animated-element');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
