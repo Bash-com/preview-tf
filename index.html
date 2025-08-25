@@ -529,14 +529,17 @@
         .animated-element.is-visible {
             opacity: 1;
             transform: translateY(0);
-        }
+        } 
         
-        @media (min-width: 768px) {
-            .nav-cta { 
-                display: inline-block; 
-                padding: 0.6rem 1.2rem; /* Slightly smaller padding to fit better */
-                font-size: 0.9rem;
-            }
+@media (min-width: 768px) {
+    .nav-cta { 
+        display: inline-block; 
+        padding: 0.5rem 1rem;    /* Reduced left/right padding */
+        font-size: 0.875rem;    /* Slightly smaller font size */
+        white-space: nowrap;    /* Ensures text never wraps */
+    }
+    /* ... other styles ... */
+}
             .hero-buttons { flex-direction: row; justify-content: center; }
             .problem-grid { grid-template-columns: repeat(4, 1fr); max-width: 1000px; }
             .value-card, .program-card, .testimonial-card { flex-basis: 45%; }
